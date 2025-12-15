@@ -1,0 +1,144 @@
+/* PAGE & CENTERING */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: 'Georgia', serif;
+  padding: 0 20px; /* horizontal margins */
+  box-sizing: border-box;
+}
+
+/* POSTCARD CONTAINER */
+.postcard {
+  width: 900px;
+  height: 480px;
+  display: flex;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+  background: #fff;
+}
+
+/* PHOTO SIDE */
+.postcard-photo {
+  flex: 1.2;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* PHOTO OVERLAY (text) */
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.55)); */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  color: #fff;
+  z-index: 2;
+}
+
+.photo-overlay h1 {
+  margin: 0;
+  font-size: 2.4rem;
+}
+.photo-overlay h2 {
+  margin-top: 8px;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+}
+
+/* MESSAGE SIDE */
+.postcard-message {
+  flex: 1;
+  padding: 15px;
+  background: #fffaf0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: space-between; */  /* remove this */
+  gap: 1px; /* small gap between paragraphs */
+}
+
+
+.postcard-message::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed #ccc;
+
+}
+
+.stamp {
+  align-self: flex-end;
+  width: 70px;
+  height: 70px;
+  border: 2px solid #b30000;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.message {
+  margin: px 0;
+  font-size: .9 rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.address {
+  font-size: 1rem;
+  color: #333;
+}
+
+.address p {
+  margin: 5px 0;
+}
+
+.signature {
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* CHRISTMAS LIGHTS - Semi-circle arc */
+.lights-container {
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px; /* width of semi-circle */
+  height: 150px; /* height of arc */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 3;
+}
+
+.light {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%; /* bulbs are circular */
+  background-color: red;
+  animation: blink 3.0s infinite;
+}
+
+/* Staggered colors & blink timing */
+.light:nth-child(2n) { background-color: yellow; animation-delay: 0.2s; }
+.light:nth-child(3n) { background-color: green; animation-delay: 0.4s; }
+.light:nth-child(4n) { background-color: blue; animation-delay: 0.6s; }
+
+/* Blink animation */
+@keyframes blink {
+  0%, 50%, 100% { opacity: 0.3; filter: drop-shadow(0 0 2px rgba(255,255,255,0.3)); }
+  25%, 75% { opacity: 1; filter: drop-shadow(0 0 6px rgba(255,255,255,0.9)); }
+}
